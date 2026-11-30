@@ -105,6 +105,9 @@ export interface Settings {
 	lv2RubyPosition: string;
 	lv2RubyRelativeOffset: number;
 	lv2RubyDistribution: string;
+
+	handleSpace: boolean;
+	spaceColor: string;
 }
 
 export type Jump = undefined | 'left' | 'right';

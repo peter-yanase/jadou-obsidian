@@ -6,20 +6,24 @@ export const ICONS: Record<string, string> = {
 	glossary: 'table-properties',
 	delete: 'trash-2',
 	removeRuby: 'file-braces-corner',
+	removeSpace: 'file-minus-corner',
 	convertToHTML: 'file-code',
 	convertToMD: 'file-braces',
 	copyWithoutRuby: 'clipboard-plus',
 	wrap: 'braces',
+	highlightSpace: 'space',
 };
 
 export const NAMES: Record<string, string> = {
 	removeRuby: 'Remove ruby',
+	removeSpace: 'Remove space',
 	convertToHTML: 'Convert to HTML syntax',
 	convertToMD: 'Convert to Markdown syntax',
 	copyWithoutRuby: 'Copy without ruby',
 	wrap: 'Add ruby wrapper',
 	lookUp: 'Look up expression',
 	selectSentence: 'Select sentence',
+	highlightSpace: 'Toggle space highlighting',
 };
 
 export const DEFAULT_SETTINGS: Partial<Settings> = {
@@ -38,6 +42,9 @@ export const DEFAULT_SETTINGS: Partial<Settings> = {
 	lv2RubyPosition: 'under',
 	lv2RubyRelativeOffset: -0.2,
 	lv2RubyDistribution: 'center',
+
+	handleSpace: false,
+	spaceColor: 'unset',
 };
 
 export const COLOR_OPTIONS: Record<string, string> = {
@@ -70,19 +77,27 @@ export const RUBY_DISTRIBUTION_OPTIONS: Record<string, string> = {
 	'space-around': 'space-around',
 };
 
+export const SPACE_VISIBILITY_OPTIONS: Record<string, string> = {
+	unset: 'invisible',
+	'var(--text-warning)': 'visible',
+};
+
 export const CSS_VARIABLE_MAP: Partial<Record<keyof Settings, string>> = {
-	lv1BaseColor: '--ar-lv1-base-color',
-	lv1RubyColor: '--ar-lv1-ruby-color',
-	lv1RubySize: '--ar-lv1-ruby-size',
-	lv1RubyPosition: '--ar-lv1-ruby-position',
-	lv1RubyRelativeOffset: '--ar-lv1-ruby-relative-offset',
-	lv1RubyDistribution: '--ar-lv1-ruby-distribution',
-	lv2BaseColor: '--ar-lv2-base-color',
-	lv2RubyColor: '--ar-lv2-ruby-color',
-	lv2RubySize: '--ar-lv2-ruby-size',
-	lv2RubyPosition: '--ar-lv2-ruby-position',
-	lv2RubyRelativeOffset: '--ar-lv2-ruby-relative-offset',
-	lv2RubyDistribution: '--ar-lv2-ruby-distribution',
+	lv1BaseColor: '--jadou-lv1-base-color',
+	lv1RubyColor: '--jadou-lv1-ruby-color',
+	lv1RubySize: '--jadou-lv1-ruby-size',
+	lv1RubyPosition: '--jadou-lv1-ruby-position',
+	lv1RubyRelativeOffset: '--jadou-lv1-ruby-relative-offset',
+	lv1RubyDistribution: '--jadou-lv1-ruby-distribution',
+
+	lv2BaseColor: '--jadou-lv2-base-color',
+	lv2RubyColor: '--jadou-lv2-ruby-color',
+	lv2RubySize: '--jadou-lv2-ruby-size',
+	lv2RubyPosition: '--jadou-lv2-ruby-position',
+	lv2RubyRelativeOffset: '--jadou-lv2-ruby-relative-offset',
+	lv2RubyDistribution: '--jadou-lv2-ruby-distribution',
+
+	spaceColor: '--jadou-space-color',
 };
 
 export const CSS_UNITS: Partial<Record<keyof Settings, string>> = {
@@ -149,6 +164,8 @@ export const PLACEHOLDER_REGEX = new RegExp(
 	].join(''),
 	'g',
 );
+
+export const SPACE_REGEX = new RegExp(' ', 'g');
 
 export const SENTENCE_SEPARATORS: string[] = [
 	'．',

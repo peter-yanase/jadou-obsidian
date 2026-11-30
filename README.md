@@ -7,7 +7,7 @@
 
 ![Workflow example](/assets/workflow_example.gif)
 
-JADOU is an evolving, all-in-one Japanese-language toolbox created by a specialist in Japanese language and culture. It lets you render and edit ruby annotations on two separate layers, look up readings and meanings, insert furigana, build glossaries, and automatically select sentences. Everything runs locally, with no network access.
+JADOU is an evolving, all-in-one Japanese language toolbox created by a specialist in Japanese language and culture. It lets you render and edit ruby annotations on two separate layers, look up readings and meanings, insert furigana, build glossaries, automatically select sentences, and highlight spaces. Everything runs locally, with no network access.
 
 ## Notable Features
 
@@ -40,6 +40,7 @@ Convert between Markdown and HTML ruby syntaxes.
 - Mobile support
 - PDF support
 - One-click/hotkey-binded sentence selection
+- Space highlighting
 
 ## How to Use
 
@@ -67,7 +68,6 @@ Refer to [https://obsidian.md/help/community-plugins](https://obsidian.md/help/c
 
 - Support for traditional kanji forms.
 - Text normalizer.
-- Show whitespace
 
 ### Planned
 
@@ -80,11 +80,11 @@ JADOU is available under the PolyForm-Perimeter v.1.0.1 license. Copyright (c) 2
 
 This project includes code derived from:
 
-- Obsidian Sample Plugin (https://github.com/obsidianmd/obsidian-sample-plugin), licensed under the OBSD License. Copyright (c) 2020-2025 by Dynalist Inc.
+- Obsidian Sample Plugin (https://github.com/obsidianmd/obsidian-sample-plugin), licensed under the OBSD License. Copyright (c) 2020-2026 by Dynalist Inc.
 - Obsidian Web Worker Example (https://github.com/RyotaUshio/obsidian-web-worker-example), licensed under the MIT License. Copyright (c) 2023 Ryota Ushio.
 - Markdown Furigana Plugin (Obsidian) (https://github.com/steven-kraft/obsidian-markdown-furigana), licensed under the MIT License. Copyright (c) 2021-2023 Steven Kraft.
-- Obsidian Furigana (https://github.com/uonr/obsidian-furigana), licensed under the MIT License. Copyright (c) 2021-2026 Koppa.
-- Japanese Novel Ruby Plugin for Obsidian (https://github.com/k-quels/japanese-novel-ruby), licensed under the MIT License. Copyright (c) 2024-2025 quels <@k-quels>.
+- Obsidian Furigana (https://github.com/uonr/obsidian-furigana), licensed under the MIT License. Copyright (c) 2021-2025 uonr.
+- Japanese Novel Ruby Plugin for Obsidian (https://github.com/k-quels/japanese-novel-ruby), licensed under the MIT License. Copyright (c) 2024-2026 quels <@k-quels>.
 - Mahgen Renderer (https://github.com/MichaelFW-ui/mahgen-renderer), licensed under the MIT License. Copyright (c) 2024-2026 Michael Francis Williams.
 - Obsidian Outliner (https://github.com/vslinko/obsidian-outliner), licensed under the MIT License. Copyright (c) 2021-2026 by Viacheslav Slinko.
 - Advanced Ruby (https://github.com/peter-yanase/obsidian-advanced-ruby), licensed under the PolyForm-Perimeter v.1.0.1 license. Copyright (c) 2025–2026 Peter Yanase
@@ -95,6 +95,8 @@ This software uses data derived from the SudachiDict (https://github.com/WorksAp
 
 This software uses a file from jmdict-simplified (https://github.com/scriptin/jmdict-simplified), licensed under the CC-BY-SA-4.0 License. Copyright (c) 2017-2026 Dmitry Shpika.
 
-The furigana insertion logic was inspired by the implementation in kuroshiro (https://github.com/hexenq/kuroshiro), licensed under the MIT License. Copyright (c) 2015-2021 Hexen Qi.
+The furigana insertion logic was inspired by the implementation in kuroshiro (https://github.com/hexenq/kuroshiro), licensed under the MIT License. Copyright (c) 2015-2026 Hexen Qi.
+
+The space highlighting function was inspired by Show Whitespace (https://github.com/ebullient/obsidian-show-whitespace-cm6), licensed under the CC-BY-SA-4.0 License. Copyright (c) 2024-2026 Erin Schnabel.
 
 Further licenses acknowledged in the dependencies are abbreviated here.

@@ -6,6 +6,8 @@ import { convertToMDCmds } from './commands/convertToMDCmds';
 import { copyWithoutRubyCmds } from './commands/copyWithoutRubyCmds';
 import { removeRubyCmds } from './commands/removeRubyCmds';
 import { wrapCmds } from './commands/wrapCmds';
+import { toggleSpaceHighlightingCmds } from './commands/toggleSpaceHighlightingCmds';
+import { removeSpaceCmds } from './commands/removeSpaceCmds';
 
 // Wrapper function
 export function addCommands(plugin: JADOU): void {
@@ -17,6 +19,8 @@ export function addCommands(plugin: JADOU): void {
 		...copyWithoutRubyCmds,
 		...removeRubyCmds,
 		...wrapCmds,
+		...toggleSpaceHighlightingCmds,
+		...removeSpaceCmds,
 	]) {
 		command(plugin);
 	}

@@ -8,13 +8,12 @@ import type JADOU from 'main';
 import { deleteCache } from 'workerhandlers/deleteCache';
 import {
 	COLOR_OPTIONS,
-	CSS_UNITS,
-	CSS_VARIABLE_MAP,
 	ICONS,
 	RUBY_DISTRIBUTION_OPTIONS,
 	RUBY_POSITION_OPTIONS,
 } from 'const/constants';
-import type { Settings } from 'const/types';
+import { updateSetting } from 'utils/updateSettings';
+import { spaceHighlightingExtension } from 'rendering/spaceHighlightingExtension';
 
 export class JADOUSettingTab extends PluginSettingTab {
 	private plugin: JADOU;
@@ -24,18 +23,6 @@ export class JADOUSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
-	private async updateSetting<K extends keyof Settings>(
-		key: K,
-		value: Settings[K],
-		unit: string = CSS_UNITS[key] ?? '',
-	): Promise<void> {
-		this.plugin.settings[key] = value;
-		await this.plugin.saveSettings();
-		document.body.setCssProps({
-			[CSS_VARIABLE_MAP[key] ?? '']: `${value.toString()}${unit}`,
-		});
-	}
-
 	private cacheDelete: SettingDefinitionItem = {
 		name: 'Delete dictionary cache',
 		render: (setting) => {
@@ -43,8 +30,8 @@ export class JADOUSettingTab extends PluginSettingTab {
 				button
 					.setIcon(ICONS.delete ?? '')
 					.setButtonText('Delete')
-					.onClick(async () => {
-						await deleteCache(this.plugin);
+					.onClick(() => {
+						void deleteCache(this.plugin);
 					}),
 			);
 		},
@@ -77,8 +64,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(COLOR_OPTIONS)
 							.setValue(this.plugin.settings.lv1BaseColor)
-							.onChange(async (value) => {
-								await this.updateSetting('lv1BaseColor', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv1BaseColor',
+									value,
+								);
 							}),
 					);
 				},
@@ -91,8 +82,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(COLOR_OPTIONS)
 							.setValue(this.plugin.settings.lv1RubyColor)
-							.onChange(async (value) => {
-								await this.updateSetting('lv1RubyColor', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv1RubyColor',
+									value,
+								);
 							}),
 					);
 				},
@@ -105,8 +100,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						slider
 							.setLimits(30, 80, 5)
 							.setValue(this.plugin.settings.lv1RubySize)
-							.onChange(async (value) => {
-								await this.updateSetting('lv1RubySize', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv1RubySize',
+									value,
+								);
 							}),
 					);
 				},
@@ -118,8 +117,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(RUBY_POSITION_OPTIONS)
 							.setValue(this.plugin.settings.lv1RubyPosition)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv1RubyPosition',
 									value,
 								);
@@ -137,8 +137,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 							.setValue(
 								this.plugin.settings.lv1RubyRelativeOffset,
 							)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv1RubyRelativeOffset',
 									value,
 								);
@@ -153,8 +154,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(RUBY_DISTRIBUTION_OPTIONS)
 							.setValue(this.plugin.settings.lv1RubyDistribution)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv1RubyDistribution',
 									value,
 								);
@@ -177,8 +179,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(COLOR_OPTIONS)
 							.setValue(this.plugin.settings.lv2BaseColor)
-							.onChange(async (value) => {
-								await this.updateSetting('lv2BaseColor', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv2BaseColor',
+									value,
+								);
 							}),
 					);
 				},
@@ -191,8 +197,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(COLOR_OPTIONS)
 							.setValue(this.plugin.settings.lv2RubyColor)
-							.onChange(async (value) => {
-								await this.updateSetting('lv2RubyColor', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv2RubyColor',
+									value,
+								);
 							}),
 					);
 				},
@@ -205,8 +215,12 @@ export class JADOUSettingTab extends PluginSettingTab {
 						slider
 							.setLimits(30, 80, 5)
 							.setValue(this.plugin.settings.lv2RubySize)
-							.onChange(async (value) => {
-								await this.updateSetting('lv2RubySize', value);
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
+									'lv2RubySize',
+									value,
+								);
 							}),
 					);
 				},
@@ -218,8 +232,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(RUBY_POSITION_OPTIONS)
 							.setValue(this.plugin.settings.lv2RubyPosition)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv2RubyPosition',
 									value,
 								);
@@ -237,8 +252,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 							.setValue(
 								this.plugin.settings.lv2RubyRelativeOffset,
 							)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv2RubyRelativeOffset',
 									value,
 								);
@@ -253,8 +269,9 @@ export class JADOUSettingTab extends PluginSettingTab {
 						dropdown
 							.addOptions(RUBY_DISTRIBUTION_OPTIONS)
 							.setValue(this.plugin.settings.lv2RubyDistribution)
-							.onChange(async (value) => {
-								await this.updateSetting(
+							.onChange((value) => {
+								void updateSetting(
+									this.plugin,
 									'lv2RubyDistribution',
 									value,
 								);
@@ -281,7 +298,29 @@ export class JADOUSettingTab extends PluginSettingTab {
 		],
 	};
 
+	private handleSpace: SettingDefinitionItem = {
+		name: 'Handle space',
+		render: (setting) => {
+			setting.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.handleSpace)
+					.onChange(async (value) => {
+						this.plugin.settings.handleSpace = value;
+						await this.plugin.saveSettings();
+						if (value) {
+							this.plugin.spaceExtensions.push(
+								spaceHighlightingExtension,
+							);
+						} else {
+							this.plugin.spaceExtensions.length = 0;
+						}
+						this.plugin.app.workspace.updateOptions();
+					}),
+			);
+		},
+	};
+
 	getSettingDefinitions(): SettingDefinitionItem[] {
-		return [this.dictionarySettings, this.rubySettings];
+		return [this.dictionarySettings, this.rubySettings, this.handleSpace];
 	}
 }

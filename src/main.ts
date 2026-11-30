@@ -17,6 +17,8 @@ import { smartArrowkeysExtension } from 'ui/smartArrowkeysExtension';
 import type { Jump, Settings } from 'const/types';
 import { setCSSVariables } from 'utils/setCSSVariables';
 import { startRubyClassHandler } from 'utils/startRubyClassHandler';
+import { Extension } from '@codemirror/state';
+import { spaceHighlightingExtension } from 'rendering/spaceHighlightingExtension';
 
 export default class JADOU extends Plugin {
 	declare settings: Settings;
@@ -26,6 +28,7 @@ export default class JADOU extends Plugin {
 	originalKeystring?: string;
 	dataFolderPath?: string;
 	lastJump?: Jump;
+	spaceExtensions: Extension[] = [];
 
 	async onload(): Promise<void> {
 		this.worker = new JADOUWorker();
@@ -39,6 +42,11 @@ export default class JADOU extends Plugin {
 		this.registerEditorExtension(rubyRenderingExtension);
 
 		this.registerEditorExtension(smartArrowkeysExtension(this));
+
+		if (this.settings.handleSpace) {
+			this.spaceExtensions.push(spaceHighlightingExtension);
+		}
+		this.registerEditorExtension(this.spaceExtensions);
 
 		this.registerMarkdownPostProcessor(rubyPostProcessor);
 
@@ -61,7 +69,7 @@ export default class JADOU extends Plugin {
 		this.settings = Object.assign(
 			{},
 			DEFAULT_SETTINGS,
-			await this.loadData(),
+			(await this.loadData()) as Settings,
 		);
 	}
 
