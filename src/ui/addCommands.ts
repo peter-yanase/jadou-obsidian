@@ -8,6 +8,8 @@ import { removeRubyCmds } from './commands/removeRubyCmds';
 import { wrapCmds } from './commands/wrapCmds';
 import { toggleSpaceHighlightingCmds } from './commands/toggleSpaceHighlightingCmds';
 import { removeSpaceCmds } from './commands/removeSpaceCmds';
+import { normalizeSelectionCmds } from './commands/normalizeSelectionCmds';
+import { standardizeCmds } from './commands/standardizeCmds';
 
 // Wrapper function
 export function addCommands(plugin: JADOU): void {
@@ -21,6 +23,8 @@ export function addCommands(plugin: JADOU): void {
 		...wrapCmds,
 		...toggleSpaceHighlightingCmds,
 		...removeSpaceCmds,
+		...normalizeSelectionCmds,
+		...standardizeCmds,
 	]) {
 		command(plugin);
 	}

@@ -1,5 +1,3 @@
-import { Notice } from 'obsidian';
-
 import type JADOU from 'main';
 import type {
 	Entry,
@@ -19,18 +17,12 @@ export function handleResult(
 ): void {
 	const entries: Entry[] = message.entries;
 	const keystring: string = message.keystring;
-	if (entries.length === 0) {
-		new Notice(`No matches for ${keystring}`);
-
-		tryMorphed(keystring, tokenizer, worker);
-		return;
-	}
-
 	const units: SemanticUnit[] = extractSemanticUnits(entries, keystring);
 
-	if (units.length === 0) {
-		new Notice('Nothing found');
+	if (entries.length === 0 || units.length === 0) {
+		tryMorphed(keystring, tokenizer, worker, plugin);
 		return;
 	}
+
 	new dictionaryModal(plugin, units, keystring).open();
 }

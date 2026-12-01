@@ -1,10 +1,10 @@
 import { ViewPlugin } from '@codemirror/view';
 
-import { rubyRenderingViewPlugin } from './rubyRenderingViewPlugin';
+import { RubyRenderingViewPlugin } from './RubyRenderingViewPlugin';
 
 export const rubyRenderingExtension = ViewPlugin.fromClass(
-	rubyRenderingViewPlugin,
+	RubyRenderingViewPlugin,
 	{
-		decorations: (value: rubyRenderingViewPlugin) => value.decorations,
+		decorations: (value: RubyRenderingViewPlugin) => value.decorations,
 	},
 );

@@ -21,8 +21,8 @@ export function addMDRuby(
 
 	const annotatedString: string =
 		keystring === originalKeystring
-			? annotateWithRuby(keystring, kanjiReadingMap)
-			: annotateWithRuby(originalKeystring, kanjiReadingMap);
+			? annotateWithRuby(keystring, kanjiReadingMap, plugin)
+			: annotateWithRuby(originalKeystring, kanjiReadingMap, plugin);
 
 	editor?.replaceSelection(annotatedString);
 }

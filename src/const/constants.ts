@@ -7,23 +7,27 @@ export const ICONS: Record<string, string> = {
 	delete: 'trash-2',
 	removeRuby: 'file-braces-corner',
 	removeSpace: 'file-minus-corner',
+	normalize: 'spell-check-2',
 	convertToHTML: 'file-code',
 	convertToMD: 'file-braces',
 	copyWithoutRuby: 'clipboard-plus',
 	wrap: 'braces',
 	highlightSpace: 'space',
+	standardize: 'ruler',
 };
 
 export const NAMES: Record<string, string> = {
 	removeRuby: 'Remove ruby',
 	removeSpace: 'Remove space',
-	convertToHTML: 'Convert to HTML syntax',
-	convertToMD: 'Convert to Markdown syntax',
+	normalize: 'Normalize characters',
+	convertToHTML: 'Convert ruby to HTML syntax',
+	convertToMD: 'Convert ruby to Markdown syntax',
 	copyWithoutRuby: 'Copy without ruby',
 	wrap: 'Add ruby wrapper',
 	lookUp: 'Look up expression',
 	selectSentence: 'Select sentence',
 	highlightSpace: 'Toggle space highlighting',
+	standardize: 'Standardize kanji',
 };
 
 export const DEFAULT_SETTINGS: Partial<Settings> = {

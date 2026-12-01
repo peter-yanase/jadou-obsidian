@@ -1,4 +1,5 @@
 import { Plugin, type Editor } from 'obsidian';
+import { defaultProcessor } from 'kanji-processor';
 
 import JADOUWorker from 'worker/jadou.worker';
 import { addCommands } from 'ui/addCommands';
@@ -26,9 +27,11 @@ export default class JADOU extends Plugin {
 	dictionaryReady: boolean = false;
 	editorDuringLookUp?: Editor;
 	originalKeystring?: string;
+	// TODO
 	dataFolderPath?: string;
 	lastJump?: Jump;
 	spaceExtensions: Extension[] = [];
+	kanjiProcessor = defaultProcessor;
 
 	async onload(): Promise<void> {
 		this.worker = new JADOUWorker();

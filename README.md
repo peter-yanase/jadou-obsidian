@@ -33,25 +33,38 @@ Native style settings lets you customize the rendering to your liking.
 
 Convert between Markdown and HTML ruby syntaxes.
 
-### Other
+### Smart lookup
 
-- Glossary panel
-- Support for looking up inflected word forms
-- Mobile support
-- PDF support
-- One-click/hotkey-binded sentence selection
-- Space highlighting
+Automatically standardizes variant characters and tokenizes the string during look up, i.e. searching for 變えられた will find 変える.
 
 ## How to Use
 
+### Commands
+
+Add ruby wrapper: Wraps the selection in Markdown ruby syntax.
+Convert ruby to HTML syntax: Converts all the ruby to HTML syntax in the active window.
+Convert ruby to Markdown syntax: Converts all the ruby to Markdown syntax in the active window.
+Copy without ruby: Copies the selection without the ruby. Does not support HTML syntax.
+Remove ruby: Removes the ruby from the selection. Does not support HTML syntax.
+Remove space: Removes space from the selection.
+Select sentence: Selects the sentence around the cursor. Only supports Japanese.
+Normalize characters: Normalizes the selection. Among others, it turns full-width numbers to half-width, half-width katakana to full-width, Roman numbers to alphabet.
+Standardize kanji: Converts variant characters in the selection to their most common versions, for example 國 to 国.
+Toggle space highlighting: Toggles whitespace visibility. Must be enabled in the setttings first.
+Look up expression: See ‘Dictionary’ below.
+
+### Dictionary
+
 - Select a Japanese expression _containing kanji_ and trigger the lookup command to open the dictionary panel. You can use the ribbon icon, the command panel, a keyboard shortcut, or the editor’s context menu to do this.
-- The “common,” “rare,” “irregular,” and “outdated” tags next to the entries refer to the kana usage / readings. These guide you toward the most context-appropriate bundle.
+- The ‘common’, ‘rare’, ‘irregular’, and ‘outdated’ tags next to the entries refer to the kana usage / readings. These guide you toward the most context-appropriate bundle.
 - Select an entry and press <kb>Enter</kb>, or click it, to add it to your glossary.
-- Drag around entries inside the glossary to reorder them.
-- Drop an entry into the editor to copy it.
-- Use the Sort button to reorder entries in Japanese alphabetical order.
-- Right‑click an entry to remove it from the glossary.
-- Press <kb>Space</kb> or right‑click an entry in the dictionary panel to insert furigana instead of adding it to the glossary.
+  - Drag around entries inside the glossary to reorder them.
+  - Right‑click an entry to remove it.
+  - Drop an entry into the editor to copy it.
+  - Use the ‘Sort’ button to reorder entries in Japanese alphabetical order.
+  - Use the ‘Copy all’ button to copy the full glossary to the clipboard.
+  - Use the ‘Clear’ button to empty the glossary.
+- Press <kb>Space</kb> or right‑click an entry in the dictionary panel to insert _furigana_ instead of adding it to the glossary.
 
 # Installing
 
@@ -66,11 +79,9 @@ Refer to [https://obsidian.md/help/community-plugins](https://obsidian.md/help/c
 
 ### Coming
 
-- Support for traditional kanji forms.
-- Text normalizer.
-
 ### Planned
 
+- Better sentence selection.
 - Kana-only lookup support.
 - Saving/loading/attaching glossaries.
 

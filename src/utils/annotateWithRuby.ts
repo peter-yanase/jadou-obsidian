@@ -1,16 +1,35 @@
 import { MD_RUBY_SYNTAX } from 'const/constants';
+import { convertToStandardKanji } from './convertToStandardKanji';
+import type JADOU from 'main';
+import { getDifferenceMap } from './getDifferenceMap';
 
 export function annotateWithRuby(
 	surface: string,
 	kanjiReadingMap: Map<string, string>,
+	plugin: JADOU,
 ): string {
-	let result: string = surface;
+	const originalString: string = surface;
+	const standardizedString: string = convertToStandardKanji(
+		originalString,
+		plugin,
+	);
+	let result: string = standardizedString;
+
 	for (const [kanji, reading] of kanjiReadingMap) {
-		const regex: RegExp = new RegExp(kanji);
 		result = result.replace(
-			regex,
+			kanji,
 			`${MD_RUBY_SYNTAX.head}${kanji}${MD_RUBY_SYNTAX.divider}${reading}${MD_RUBY_SYNTAX.tail}`,
 		);
+	}
+
+	if (standardizedString !== originalString) {
+		const differenceMap = getDifferenceMap(
+			standardizedString,
+			originalString,
+		);
+		for (const [k, v] of differenceMap) {
+			result = result.replace(k, v);
+		}
 	}
 
 	return result;

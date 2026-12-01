@@ -12,7 +12,7 @@ import { getVisibleRuby } from 'utils/getVisibleRuby';
 import { isSourceMode } from 'utils/isSourceMode';
 import type { Ruby } from 'const/types';
 
-export class rubyRenderingViewPlugin implements PluginValue {
+export class RubyRenderingViewPlugin implements PluginValue {
 	decorations: DecorationSet;
 	cachedRuby: Ruby[] = [];
 	lastRubyEntered: Ruby | undefined = undefined;
