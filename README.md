@@ -41,17 +41,17 @@ Automatically standardizes variant characters and tokenizes the string during lo
 
 ### Commands
 
-Add ruby wrapper: Wraps the selection in Markdown ruby syntax.
-Convert ruby to HTML syntax: Converts all the ruby to HTML syntax in the active window.
-Convert ruby to Markdown syntax: Converts all the ruby to Markdown syntax in the active window.
-Copy without ruby: Copies the selection without the ruby. Does not support HTML syntax.
-Remove ruby: Removes the ruby from the selection. Does not support HTML syntax.
-Remove space: Removes space from the selection.
-Select sentence: Selects the sentence around the cursor. Only supports Japanese.
-Normalize characters: Normalizes the selection. Among others, it turns full-width numbers to half-width, half-width katakana to full-width, Roman numbers to alphabet.
-Standardize kanji: Converts variant characters in the selection to their most common versions, for example 國 to 国.
-Toggle space highlighting: Toggles whitespace visibility. Must be enabled in the setttings first.
-Look up expression: See ‘Dictionary’ below.
+- Add ruby wrapper: Wraps the selection in Markdown ruby syntax.
+- Convert ruby to HTML syntax: Converts all the ruby to HTML syntax in the active window.
+- Convert ruby to Markdown syntax: Converts all the ruby to Markdown syntax in the active window.
+- Copy without ruby: Copies the selection without the ruby. Does not support HTML syntax.
+- Remove ruby: Removes the ruby from the selection. Does not support HTML syntax.
+- Remove space: Removes space from the selection.
+- Select sentence: Selects the sentence around the cursor. Only supports Japanese.
+- Normalize characters: Normalizes the selection. Among others, it turns full-width numbers to half-width, half-width katakana to full-width, Roman numbers to alphabet.
+- Standardize kanji: Converts variant characters in the selection to their most common versions, for example 國 to 国.
+- Toggle space highlighting: Toggles whitespace visibility. Must be enabled in the setttings first.
+- Look up expression: See ‘Dictionary’ below.
 
 ### Dictionary
 
