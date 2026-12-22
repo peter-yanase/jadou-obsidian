@@ -79,11 +79,16 @@ Refer to [https://obsidian.md/help/community-plugins](https://obsidian.md/help/c
 
 ### Coming
 
+- No new features are being actively developed at the moment.
+
 ### Planned
 
-- Better sentence selection.
-- Kana-only lookup support.
-- Saving/loading/attaching glossaries.
+- Kanji lookup
+- Word segmentation
+- Proper names dictionary
+- Better sentence selection
+- Kana-only lookup
+- Saving/loading/attaching glossaries
 
 ## Licenses & Acknowledgments
 
