@@ -47,7 +47,7 @@ Automatically standardizes variant characters and tokenizes the string during lo
 - Copy without ruby: Copies the selection without the ruby. Does not support HTML syntax.
 - Remove ruby: Removes the ruby from the selection. Does not support HTML syntax.
 - Remove space: Removes space from the selection.
-- Select sentence: Selects the sentence around the cursor. Only supports Japanese.
+- Select sentence: Selects the sentence around the cursor.
 - Normalize characters: Normalizes the selection. Among others, it turns full-width numbers to half-width, half-width katakana to full-width, Roman numbers to alphabet.
 - Standardize kanji: Converts variant characters in the selection to their most common versions, for example 國 to 国.
 - Toggle space highlighting: Toggles whitespace visibility. Must be enabled in the setttings first.
@@ -79,14 +79,13 @@ Refer to [https://obsidian.md/help/community-plugins](https://obsidian.md/help/c
 
 ### Coming
 
-- No new features are being actively developed at the moment.
+- Japanese URL title fetcher
 
 ### Planned
 
 - Kanji lookup
 - Word segmentation
 - Proper names dictionary
-- Better sentence selection
 - Kana-only lookup
 - Saving/loading/attaching glossaries
 

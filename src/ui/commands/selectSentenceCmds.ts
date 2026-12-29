@@ -10,7 +10,7 @@ function cmdSelectSentence(plugin: JADOU): void {
 		name: NAMES.selectSentence ?? '',
 		icon: ICONS.selectSentence ?? '',
 		editorCallback: (editor) => {
-			selectSentence(editor);
+			selectSentence(editor, plugin);
 		},
 	});
 }
@@ -22,7 +22,7 @@ function clickSelectSentence(plugin: JADOU): void {
 				item.setTitle(NAMES.selectSentence ?? '')
 					.setIcon(ICONS.selectSentence ?? '')
 					.onClick(() => {
-						selectSentence(editor);
+						selectSentence(editor, plugin);
 					});
 			});
 		}),

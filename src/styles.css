@@ -164,5 +164,6 @@ strong.tags {
 }
 
 .mod-active .space {
-  outline: 1px solid var(--jadou-space-color);
+  background-color: var(--jadou-space-color);
+  border-radius: 25%;
 }

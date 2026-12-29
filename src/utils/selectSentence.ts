@@ -1,40 +1,28 @@
 import { type EditorPosition, type Editor } from 'obsidian';
 
-import { SENTENCE_SEPARATORS } from 'const/constants';
+import type JADOU from 'main';
+import { MD_LIST_START_REGEX } from 'const/constants';
 
-export function selectSentence(editor: Editor): void {
+export function selectSentence(editor: Editor, plugin: JADOU): void {
 	const cursor: EditorPosition = editor.getCursor();
 	const line: string = editor.getLine(cursor.line);
 	const cursorPosition: number = cursor.ch;
 
-	let sentenceStart: number = 0;
-	let sentenceEnd: number = line.length;
+	const lineText = line.replace(MD_LIST_START_REGEX, '');
+	const offset = line.match(MD_LIST_START_REGEX)?.[0].length ?? 0;
 
-	for (const separator of SENTENCE_SEPARATORS) {
-		// Next separator after cursor
-		const separatorAfter: number = line.indexOf(separator, cursorPosition);
-		if (separatorAfter !== -1) {
-			sentenceEnd = Math.min(
-				sentenceEnd,
-				separatorAfter + separator.length,
-			);
-		}
+	const sentenceSegments = plugin.sentenceSegmenter.segment(lineText);
 
-		// Last separator before cursor
-		const separatorBefore: number = line.lastIndexOf(
-			separator,
-			cursorPosition - 1,
+	for (const sentenceSegment of sentenceSegments) {
+		let sentenceStart = sentenceSegment.index + offset;
+		if (cursorPosition <= sentenceStart) continue;
+		const sentenceEnd =
+			sentenceStart + sentenceSegment.segment.trimEnd().length;
+		if (cursorPosition >= sentenceEnd) continue;
+
+		editor.setSelection(
+			{ line: cursor.line, ch: sentenceStart },
+			{ line: cursor.line, ch: sentenceEnd },
 		);
-		if (separatorBefore !== -1) {
-			sentenceStart = Math.max(
-				sentenceStart,
-				separatorBefore + separator.length,
-			);
-		}
 	}
-
-	editor.setSelection(
-		{ line: cursor.line, ch: sentenceStart },
-		{ line: cursor.line, ch: sentenceEnd },
-	);
 }

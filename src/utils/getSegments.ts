@@ -1,8 +1,4 @@
-export function getSegments(
-	granularity: 'grapheme' | 'sentence',
-	text: string,
-) {
-	const segmenter = new Intl.Segmenter('ja', { granularity: granularity });
+export function getSegments(segmenter: Intl.Segmenter, text: string) {
 	const segments = [...segmenter.segment(text)].map((item) => item.segment);
 	return segments;
 }

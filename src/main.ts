@@ -27,11 +27,16 @@ export default class JADOU extends Plugin {
 	dictionaryReady: boolean = false;
 	editorDuringLookUp?: Editor;
 	originalKeystring?: string;
-	// TODO
 	dataFolderPath?: string;
 	lastJump?: Jump;
 	spaceExtensions: Extension[] = [];
 	kanjiProcessor = defaultProcessor;
+	characterSegmenter: Intl.Segmenter = new Intl.Segmenter('ja', {
+		granularity: 'grapheme',
+	});
+	sentenceSegmenter: Intl.Segmenter = new Intl.Segmenter('ja', {
+		granularity: 'sentence',
+	});
 
 	async onload(): Promise<void> {
 		this.worker = new JADOUWorker();

@@ -171,14 +171,10 @@ export const PLACEHOLDER_REGEX = new RegExp(
 
 export const SPACE_REGEX = new RegExp(' ', 'g');
 
-export const SENTENCE_SEPARATORS: string[] = [
-	'．',
-	'。',
-	' ',
-	'　',
-	'？',
-	'！',
-];
+export const MD_LIST_START_REGEX = new RegExp(
+	'^[\\s]*(-|\\d+\\.) (\\[.*?\\] )?',
+	'm',
+);
 
 export const DATA_FOLDER: string = 'dict';
 

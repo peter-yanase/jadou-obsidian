@@ -26,6 +26,7 @@ export function annotateWithRuby(
 		const differenceMap = getDifferenceMap(
 			standardizedString,
 			originalString,
+			plugin,
 		);
 		for (const [k, v] of differenceMap) {
 			result = result.replace(k, v);
